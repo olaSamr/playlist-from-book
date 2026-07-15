@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Playlist From a Book</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="ambient-glow"></div>
+
+    <header>
+        <div class="header-content">
+            <div class="logo">
+                <span class="logo-icon">&#128218;</span>
+                <h1>Playlist From a Book</h1>
+            </div>
+            <p class="tagline">Turn pages into tracks. Every book has a soundtrack waiting to be discovered.</p>
+        </div>
+    </header>
+
+    <main>
+        <!-- input section -->
+        <section class="input-section">
+            <div class="input-card">
+                <label for="book-input" class="input-label">Enter a book title or paste an excerpt</label>
+                <textarea
+                    id="book-input"
+                    placeholder="e.g. &quot;The Great Gatsby&quot; or paste a paragraph from your favorite novel..."
+                    rows="4"
+                ></textarea>
+                <div class="input-actions">
+                    <button id="generate-btn" class="btn-primary">
+                        <span class="btn-icon">&#9835;</span>
+                        Generate Playlist
+                    </button>
+                    <button id="settings-toggle" class="btn-secondary" aria-label="API Settings">
+                        &#9881; Settings
+                    </button>
+                </div>
+            </div>
+
+            <!-- quick picks for the pre-built examples -->
+            <div class="quick-picks">
+                <p class="quick-picks-label">Or try a classic:</p>
+                <div class="quick-picks-grid">
+                    <button class="pick-btn" data-book="The Great Gatsby">The Great Gatsby</button>
+                    <button class="pick-btn" data-book="1984">1984</button>
+                    <button class="pick-btn" data-book="Pride and Prejudice">Pride and Prejudice</button>
+                    <button class="pick-btn" data-book="The Hobbit">The Hobbit</button>
+                    <button class="pick-btn" data-book="Norwegian Wood">Norwegian Wood</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- settings panel (hidden by default) -->
+        <section id="settings-panel" class="settings-panel hidden">
+            <div class="settings-card">
+                <h3>Claude API Settings</h3>
+                <p class="settings-desc">
+                    Add your Claude API key to generate playlists for any book.
+                    Without a key, you can still explore our curated example playlists above.
+                </p>
+                <div class="api-key-input-wrapper">
+                    <input
+                        type="password"
+                        id="api-key-input"
+                        placeholder="sk-ant-..."
+                        autocomplete="off"
+                    >
+                    <button id="toggle-key-visibility" class="btn-icon-only" aria-label="Show/hide key">&#128065;</button>
+                </div>
+                <div class="settings-actions">
+                    <button id="save-key-btn" class="btn-primary btn-small">Save Key</button>
+                    <button id="clear-key-btn" class="btn-secondary btn-small">Clear Key</button>
+                </div>
+                <p id="key-status" class="key-status"></p>
+            </div>
+        </section>
+
+        <!-- loading state -->
+        <section id="loading-section" class="loading-section hidden">
+            <div class="loading-card">
+                <div class="spinner"></div>
+                <p>Matching songs to your book's vibe...</p>
+            </div>
+        </section>
+
+        <!-- results -->
+        <section id="results-section" class="results-section hidden">
+            <div class="results-header">
+                <h2 id="playlist-title"></h2>
+                <p id="playlist-subtitle" class="playlist-subtitle"></p>
+            </div>
+            <div id="playlist-container" class="playlist-container"></div>
+        </section>
+    </main>
+
+    <footer>
+        <p>Built with warmth and good taste. Uses the <a href="https://docs.anthropic.com/en/docs/about-claude/models" target="_blank">Claude API</a> for custom playlists.</p>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
